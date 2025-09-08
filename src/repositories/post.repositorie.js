@@ -1,6 +1,6 @@
-const connection = require("../libs/mysql");
+const connection = require("../libs/mongo");
 const Post = require("../models/posts");
-const {models} =  require("./../libs/sequelize");
+const {models} =  require("../libs/mongoose");
 
 class PostRepository {
    

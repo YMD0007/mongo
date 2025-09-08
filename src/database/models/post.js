@@ -35,3 +35,8 @@ class Post extends Model {
 }
 
 module.exports = {PostTable, PostSchema, Post};
+
+
+// solo cambie el archivo mysql.js por mongo.js y el sequelize por mongoose,
+// instale el mongoose e instale la extension de mongodb en vs code
+//no he hecho nada mas, tambien esta es la rama yeison, git checkout Yeison
