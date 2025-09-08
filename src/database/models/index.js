@@ -1,12 +1,6 @@
-const  {Post,  PostSchema} = require("./post");
+// src/models/index.js
+const Post = require("./post.model");
 
-
-function setUpModels(sequelize) {
-    //inicializacion
-    Post.init(PostSchema, Post.config(sequelize));
-    //relaciones
-    Post.associate(sequelize.models);
-}
-
-module.exports = setUpModels ;
-// tiene todas las rutas bajo el esquema de orm
+module.exports = {
+  Post,
+};

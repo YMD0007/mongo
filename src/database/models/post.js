@@ -1,42 +1,25 @@
-const { Model, DataTypes } = require('sequelize');
-const { all } = require('../../router/posts.router');
-const PostTable = "posts";
+// src/models/post.model.js
+const mongoose = require("mongoose");
 
-const PostSchema = {
-    id: {
-        type: DataTypes.INTEGER,
-        primaryKey: true,
-        autoIncrement: true,
-        allowNull: false
-    },
+const PostSchema = new mongoose.Schema(
+  {
     title: {
-        type: DataTypes.STRING,
-        allowNull: false
+      type: String,
+      required: true,
+      trim: true,
     },
     content: {
-        type: DataTypes.TEXT('long'),
-        allowNull: false
-    }
-}
-class Post extends Model {
-    static associate(models) {
-        //relaciones 
-       
-    }
-//enlazar el contexto
-    static config (sequelize){
-        return{
-            sequelize,
-            tableName: PostTable,
-            modelName: 'Post',
-            timestamps: false
-        }
-    }
-}
+      type: String,
+      required: true,
+    },
+  },
+  {
+    collection: "posts",
+    timestamps: false,
+  }
+);
 
-module.exports = {PostTable, PostSchema, Post};
+const Post = mongoose.model("Post", PostSchema);
 
-
-// solo cambie el archivo mysql.js por mongo.js y el sequelize por mongoose,
-// instale el mongoose e instale la extension de mongodb en vs code
-//no he hecho nada mas, tambien esta es la rama yeison, git checkout Yeison
+// Exporta como objeto para que funcione con { Post }
+module.exports = { Post };

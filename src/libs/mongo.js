@@ -5,17 +5,16 @@ let connection;
 const getMongoConnection = async () => {
   if (!connection) {
     try {
-      // URI de conexión (sin usuario/contraseña porque usas root sin clave)
-      const Uri = "mongodb://localhost:27017/backblog";
+      const Uri = "mongodb+srv://yeyemejia18_db_user:yeison123@mongoo.y4y8grz.mongodb.net/backblog?retryWrites=true&w=majority";
 
       connection = await mongoose.connect(Uri, {
         useNewUrlParser: true,
         useUnifiedTopology: true,
       });
 
-      console.log("✅ Conectado exitosamente a MongoDB");
+      console.log("✅ Conectado exitosamente a MongoDB Atlas");
     } catch (err) {
-      console.error("❌ Error al conectar a MongoDB:", err);
+      console.error("❌ Error al conectar a MongoDB Atlas:", err.message);
       throw err;
     }
   }
